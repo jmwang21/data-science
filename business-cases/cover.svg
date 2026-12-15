@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 188" width="960" height="188" role="img" aria-label="Decision Science · Case Workbook">
+<rect width="960" height="188" rx="14" fill="#102d39"/>
+<g fill="#86e4ca" font-family="Arial,sans-serif" font-weight="bold"><text x="40" y="44" font-size="15" letter-spacing="3">DATA SCIENCE   /   FIELD NOTES</text>
+<text x="38" y="109" fill="white" font-size="51">Business Cases</text>
+<text x="41" y="151" font-size="17" letter-spacing="1.5">02 CASES   ·   105 MIN   ·   BILINGUAL</text></g>
+<g stroke="#517981" fill="none" stroke-width="2"><path d="M565 94H621V42H721M621 94V146H721M721 42H805V94H889M721 146H805V94"/><path stroke="#80e7c5" stroke-width="4" d="M565 94H621V42H805V94H889"/></g>
+<g fill="#80e7c5"><circle cx="565" cy="94" r="9"/><circle cx="721" cy="42" r="13"/><circle cx="721" cy="146" r="12" fill="#517981"/><path fill="#ffc46e" d="M889 72l22 22-22 22-22-22z"/></g></svg>
