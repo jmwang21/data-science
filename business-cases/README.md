@@ -4,14 +4,24 @@
 
 # 商業問題拆解與決策練習
 
-**第一次讀**　先說出你想問客戶的三個問題，再開「資料」。寫下算式與建議後，才開「解析」。全程用英文說結論，用中文檢查推理。題目、數據與對話均為教學改編，金額以 $ 表示。
+**01　引導練習**　 /　 [02　限時半模考](mock.md)　 /　 [03　歷屆案例](cases.md)　 /　 [複習卡](review.md)
 
-**試讀版　·　105 分鐘**　含口說、列式與訂正。複習時先收合解析，試著用 45 秒說完「建議、數字、風險、下一步」。
+第一次做，先用英文問客戶三個問題，再列一個算式，最後用 45 秒說出建議。每題都可以展開核對。金額以美元計算，K 代表千。時間包含思考、口說、手算與訂正。
 
-| 順序 | 練習 | 時間 |
+| 階段 | 今天要完成的事 | 分鐘 |
 |:--|:--|--:|
-| 01 | [開場與拆題](#start) · [方法速查](#tools) | 35 分 |
-| 02 | [A 據點整併](#a) · [B 預算分配](#b) | 2 × 35 分 |
+| 01　跟著做 | [拆題](#start) · [預測與行動](#tools) · [資源配置](#allocation) · [模型判斷](#error) | 55 |
+| 02　獨立做 | [五題半模考](mock.md) · 每題 8 分鐘作答、2 分鐘訂正 | 50 |
+| 03　歷屆案例 | [A–B 台灣](cases.md#a) · [C–E 成長與營運](cases.md#c) · [F–G 預測](cases.md#f) · [H–J 短題](cases.md#h) | 185 |
+| 04　隔天回想 | [閉卷複習與錯題索引](review.md) | 另計 15 |
+
+**3 小時**　做完 01、02 和 A、B，留 5 分鐘重講最卡的題目。  
+**4 小時**　再做 C、D、E 和 F。  
+**4 小時 50 分**　完整走完 01–03。隔天重做答不順的題目。
+
+> **作答紙**　Decision ___ / Three questions ___ / Breakdown ___ / Evidence ___ / Recommendation ___ / What would change my mind? ___
+
+---
 
 <a name="start"></a>
 
@@ -68,7 +78,7 @@
 
 <a name="tools"></a>
 
-## 方法速查　／　15 min
+## 02　方法速查　／　15 min
 
 | 客戶問法 | 第一個分析 | 需要回答的追問 |
 |---|---|---|
@@ -98,142 +108,84 @@ A 每人期望淨值 0.01 × 100 − 2 = −$1。B 每人 0.05 × 100 − 2 = $3
 
 </details>
 
-[回到課表](#top) · [進入案例 A](#a)
+<a name="allocation"></a>
 
-<a name="a"></a>
+## 03　資源配置　／　10 min
 
-## A　整併據點後，顧客會去哪裡？　／　35 min
+> Two teams share five analyst-days this week. Which projects would you approve?
 
-> A retailer operates stores, warehouses and an online channel. Competition is squeezing margins. Which locations would you close, and how would you protect customer loyalty?
+**先問一句**　Can we deliver part of a project and still capture some value?
 
-**0–5 min**　先問三題。**5–15 min**　列出關店相對於維持現狀的損益。**15–25 min**　處理倉庫、CLV 和反例。**25–35 min**　說服營運主管並重答一次。
+客戶說每案需全做完才有收益，三個案子互不影響。下表已扣人力成本。
+
+| Project | 天數 | 預期淨收益 | 每天收益 |
+|---|---:|---:|---:|
+| P　定價監測 | 3 | $900 | $300 |
+| Q　缺貨提醒 | 2 | $580 | $290 |
+| R　退款核對 | 4 | $1,240 | $310 |
+
+1. Which projects would you choose? Would ranking by value per day work?
+2. What changes if R becomes mandatory?
+3. What’s the most you would pay for one extra day without the mandatory requirement?
 
 <details>
-<summary>第一輪 · 客戶資料與澄清示範</summary>
+<summary>提示 · 如何從商業語言寫成數學式</summary>
 
-> **You**　Are we maximizing first-year savings or long-term profit?  
-> **Client**　First-year profit matters. At least 95% of orders must still arrive within two days.
->
-> **You**　If a store closes, how much demand moves to another channel?  
-> **Client**　We have estimates from two comparable closures. Treat them as uncertain.
->
-> **You**　Which costs actually disappear within a year?  
-> **Client**　Use the avoidable costs below. Headquarters costs stay fixed.
+每案只需回答「做或不做」。用 0 或 1 表示選擇，把可用天數寫成不等式。先排除不可行組合，再比收益。多一天的價值等於兩次最佳解的差額。
 
-數字以 **千元／首年** 計。移轉比例指能在其他通路保留的原貢獻毛利比例。新增履約費另扣。最多關一店。
+</details>
 
-| 項目 | 北店 | 南店 |
+<details>
+<summary>解析 · 先列可行組合，再談演算法</summary>
+
+**變數**　p、q、r ∈ {0,1}。最大化 900p + 580q + 1,240r，限制 3p + 2q + 4r ≤ 5。
+
+- 五天內只能選單案、P + Q 或全不做。P + Q 收益 **$1,480**，比先選每日價值最高的 R 多 $240。
+- 若 r = 1，只剩一天，收益 $1,240。合規要求的機會成本是 $240。
+- 六天能做 R + Q，收益 $1,820。多一天最多值得額外支付 **$340**，假設其他收益與成本不變。剛好支付 $340 時無差異。
+
+> I’d approve P and Q. The highest daily return leaves a day we can’t use. A sixth day would change the mix and add $340 before any extra staffing fee.
+
+</details>
+
+<a name="error"></a>
+
+## 04　模型判斷　／　10 min
+
+> A quality team can inspect 100 products a day. A missed defect costs $80. Each inspection costs $5 and catches every defect. Which policy should we use?
+
+同一天有 1,000 件商品，其中 40 件有瑕疵。政策 A 挑 100 件、找到 30 件瑕疵。政策 B 挑 50 件、找到 26 件。完整真值來自事後全面稽核。
+
+**先算**　兩者的 Precision、Recall 和總成本。若漏掉一件只損失 $40，選擇會變嗎？
+
+<details>
+<summary>提示 · 把 Actual 放在列，Predicted 放在欄</summary>
+
+對政策 A 而言，預測陽性就是送檢。真正有瑕疵且送檢為 TP，真正有瑕疵且沒送檢為 FN。檢查成本要算所有送檢商品。
+
+</details>
+
+<details>
+<summary>解析 · 找到決策翻轉的成本門檻</summary>
+
+| A 的實際狀態 | Predicted + 送檢 | Predicted − 放行 |
 |---|---:|---:|
-| 可省固定費 | 420 | 330 |
-| 原貢獻毛利 | 600 | 400 |
-| 轉移保留率 | 70% | 45% |
-| 新增履約費 | 60 | 40 |
-| 一次性關店費 | 80 | 30 |
-| 關店後兩日到貨率 | 96% | 97% |
+| Actual + 瑕疵 | TP 30 | FN 10 |
+| Actual − 正常 | FP 70 | TN 890 |
 
-**先算再展開**　哪家值得關？若北店只留住 50%，答案會變嗎？保留所有門市也是選項。
+| 政策 | Precision | Recall | 漏損 $80 時總成本 | 漏損 $40 時總成本 |
+|---|---:|---:|---:|---:|
+| A | 30 / 100 = 30% | 30 / 40 = 75% | 500 + 800 = **1,300** | 500 + 400 = 900 |
+| B | 26 / 50 = 52% | 26 / 40 = 65% | 250 + 1,120 = 1,370 | 250 + 560 = **810** |
 
-</details>
+A 多花 $250 換少漏 4 件。每件漏損超過 **$62.50** 才值得。只有這兩個方案的資料，無法判定送檢 70 件是否更好。
 
-<details>
-<summary>第二輪 · 損益、臨界值與反例</summary>
+> Policy A saves $70 a day at today’s loss rate. I’d revisit that choice if the cost of a missed defect drops below $62.50.
 
-**首年增益** ＝ 可省固定費 − 原貢獻毛利 × (1 − 保留率) − 新增履約費 − 關店費。
-
-- 北店　420 − 600 × 30% − 60 − 80 = **100 千元**。
-- 南店　330 − 400 × 55% − 40 − 30 = **40 千元**。
-- 北店只留 50% 時，增益為 −20 千元，改選南店。北店保留率超過 **53⅓%** 才優於維持現狀，超過 **60%** 才優於關南店。兩個門檻回答不同問題。
-
-> **Client**　Why can’t we just close the store with the lowest accounting profit?
->
-> **You**　Some allocated costs will stay with the company. I’d compare the costs we can actually avoid with the margin we lose across all channels.
-
-**如何估轉移率？**　串接歷史會員交易、替代店距離、線上訂單與過去停業事件。找停業前趨勢相近且未承接移轉的區域，比較前後總毛利變動。先檢查平行趨勢、同期促銷與跨區外溢。只看停業後仍下單的會員會漏掉流失者。
+**常見追問**　固定同一組分數，降低門檻時 TP、FP 不減，FN、TN 不增。Recall 不降，Precision 方向不保證。ROC-AUC 由整體排序決定，單改決策門檻不改變它。
 
 </details>
 
-<details>
-<summary>第三輪 · 倉庫限制、CLV 與 45 秒結論</summary>
+---
 
-> What changes if we close a warehouse instead? How would you convince the operations team?
-
-北店關閉後，若再關一座倉，剩餘每日容量 9,000 單，尖峰 10,500 單，模擬兩日到貨率 92%。即使能再省錢，方案仍不符合限制。先模擬各郵遞區號到倉庫的路徑、運輸費、尖峰容量和交期，再評估備援運力。關倉和關店會互相影響，不能直接相加兩案節省額。
-
-**CLV**　每期預期貢獻毛利乘以該期仍活躍的機率，折現後加總。若第 2 年每位活躍顧客貢獻 $120，關店讓第 2 年活躍率從 80% 降至 70%，折現率 10%，今天每人損失 120 × 0.10 ÷ 1.1² ≈ **$9.92**。不要重複扣已計入首年的損失。
-
-**落地**　先在租約到期前做可逆的取貨點替代試行，追蹤跨通路毛利、客訴、留存與交期。試行無法完全複製永久關店，應列出估計範圍。
-
-> I’d test the North closure first. It could add $100,000 in year one while keeping two-day delivery at 96%. The decision hinges on demand transfer. Below 60%, South becomes the better choice. I’d validate that assumption with a local pilot and keep the warehouse open for now.
-
-</details>
-
-[回課表](#top)　·　[下一題 B](#b)
-
-<a name="b"></a>
-
-## B　把預算分給 1,000 家零售商　／　35 min
-
-> A brand has a fixed promotional budget and 1,000 retail partners. How should it allocate funding, and how would you estimate the effect of a price cut?
-
-**0–5 min**　釐清誰出資與誰獲利。**5–15 min**　手算價格彈性。**15–25 min**　寫決策變數、目標函數與限制式。**25–35 min**　算配置、解釋風險。
-
-<details>
-<summary>第一輪 · 先問目標，再算降價是否划算</summary>
-
-> Whose profit are we optimizing, the brand’s or the retailer’s? Is the budget a cap or a spending requirement? Can each partner choose more than one offer?
-
-客戶希望最大化品牌的增量貢獻，預算是上限。每店只能選一個方案，也可以不促銷。先看直營試點，售價從 $100 降至 $90，週銷量從 100 增至 120，單位變動成本 $60。假設沒有其他費用。
-
-**請先回答**　以原值作分母，價格彈性多少？營收與貢獻毛利各變多少？降價後至少要賣幾件才不虧掉原有毛利？
-
-</details>
-
-<details>
-<summary>第二輪 · Price elasticity 與因果辨識</summary>
-
-| 指標 | 計算 | 解讀 |
-|---|---|---|
-| 價格彈性 | 20% ÷ (−10%) = **−2** | 用起始值計算的區間近似。若用中點法，結果約 −1.73。 |
-| 營收 | 10,800 − 10,000 = **+800** | 銷量增幅抵過價格下降。 |
-| 貢獻毛利 | 30 × 120 − 40 × 100 = **−400** | 原本就會買的人也拿到折扣。 |
-| 打平銷量 | 4,000 ÷ 30 = 133.33 | 整數至少 **134 件**。 |
-
-> How would you estimate elasticity if discounts are usually offered when demand is weak?
-
-促銷時機與需求相關，直接比前後可能偏誤。優先在相似商圈分層隨機分配價格，避開跨店套利並記錄缺貨。只有歷史資料時，可用 log(Q) 對 log(P) 迴歸，控制門市、商品、週別和促銷曝光。係數可描述條件彈性，因果解讀還需要可信的外生價格變化。零銷量不能直接取對數。
-
-</details>
-
-<details>
-<summary>第三輪 · 配置練習，先自己寫出模型</summary>
-
-縮成三家店。每格為「預算支出 / 已扣補貼的增量貢獻」，單位千元。總額上限 30，每店也可選 0 / 0。
-
-| 店 | 基本方案 | 加強方案 |
-|---|---:|---:|
-| A | 10 / 9 | 20 / 12 |
-| B | 10 / 8 | 20 / 15 |
-| C | 10 / 4 | 20 / 6 |
-
-先算最佳組合。若合約規定 C 至少拿到 10，答案如何變化？若預算突然多 10，新增價值多少？
-
-</details>
-
-<details>
-<summary>第四輪 · 最佳解、限制式與英文結論</summary>
-
-- **Decision variable**　xᵢⱼ ∈ {0,1} 表示店 i 是否選方案 j，包含不投放。
-- **Objective**　最大化 Σᵢ Σⱼ gᵢⱼ xᵢⱼ。g 是相較不促銷的增量貢獻，已扣補貼，不再扣一次。
-- **Constraints**　每店 Σⱼ xᵢⱼ = 1，總支出 Σᵢ Σⱼ cᵢⱼ xᵢⱼ ≤ 30。可加入區域最低分配、庫存、履約容量與品牌規定。
-- **假設**　各店收益可相加。若鄰店互搶客人，改以商圈估聯合收益，或加入相鄰門市同時投放的懲罰。
-
-本題每一階段都花 10，邊際收益依序為 A (9, 3)、B (8, 7)、C (4, 2)。每店邊際遞減，所以可依序挑 9、8、7。選 **A 基本 + B 加強 = 24**。若強制納入 C，三店基本共 **21**。原情境預算增至 40 時加 C 基本，總額 **28**，額外價值 **4**。
-
-**放大到 1,000 家**　各方案成本不等或有跨店限制時，按 ROI 排名可能錯過最佳組合。用混合整數規劃，與平均分配、現行策略對照。在留出商圈做實驗，追蹤增量毛利及促銷後銷量回落。
-
-> I’d fund the basic offer at A and the larger one at B. That generates an estimated $24,000 in incremental contribution. Requiring coverage at C costs us $3,000 in this example. I’d show the client that trade-off and validate the estimates in a regional pilot.
-
-</details>
-
-[回課表](#top)　·　[重練 A](#a)
-
+**現在收起答案。**　[進入 02 · 五題限時半模考 →](mock.md)　 /　[回到課表](#top)
